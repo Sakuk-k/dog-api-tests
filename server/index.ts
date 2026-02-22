@@ -36,8 +36,15 @@ app.use((_req: Request, res: Response) => {
   });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-  console.log(`Dog API endpoint: http://localhost:${PORT}/api/dogs/random`);
-});
+
+// ✅ EXPORT APP TESTEJÄ VARTEN
+export default app;
+
+
+// ✅ käynnistä server VAIN jos tiedosto ajetaan suoraan
+if (process.argv[1]?.includes("index")) {
+  app.listen(PORT, () => {
+    console.log(`Server is running on http://localhost:${PORT}`);
+    console.log(`Dog API endpoint: http://localhost:${PORT}/api/dogs/random`);
+  });
+}
